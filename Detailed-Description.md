@@ -6,13 +6,13 @@
 
 ## AnnotatedCorpus
 
-İşaretlenmiş corpusu yüklemek için
+To load the annotated corpus:
 
 	AnnotatedCorpus(self, folder: str, pattern: str = None)
 	a = AnnotatedCorpus("/Turkish-Phrase", ".train")
 	b = AnnotatedCorpus("/Turkish-Phrase")
 
-Bir AnnotatedCorpus'daki tüm cümlelere erişmek için
+To access all the sentences in a AnnotatedCorpus:
 
 	for i in range(a.sentenceCount()):
 		annotatedSentence = a.getSentence(i)
@@ -28,69 +28,69 @@ Bir AnnotatedSentence'daki tüm kelimelere ulaşmak için de
 
 ## AnnotatedWord
 
-İşaretlenmiş bir kelime AnnotatedWord sınıfında tutulur. İşaretlenmiş kelimenin morfolojik
-analizi
+An annotated word is kept in AnnotatedWord class. To access the morphological analysis of 
+the annotated word:
 
 	getParse(self) -> MorphologicalParse
 
-İşaretlenmiş kelimenin anlamı
+Meaning of the annotated word:
 
 	getSemantic(self) -> str
 
-İşaretlenmiş kelimenin NER anotasyonu
+NER annotation of the annotated word:
 
 	getNamedEntityType(self) -> NamedEntityType
 
-İşaretlenmiş kelimenin özne, dolaylı tümleç, vs. shallow parse tagı
+Shallow parse tag of the annotated word (e.g., subject, indirect object):
 
 	getShallowParse(self) -> str
 
-İşaretlenmiş kelimenin dependency anotasyonu
+Dependency annotation of the annotated word:
 
 	getUniversalDependency(self) -> UniversalDependencyRelation
 	
 ## Automatic Annotation
 
-Bir cümlenin Predicatelarını otomatik olarak belirlemek için
+To detect predicates of a sentence automatically
 
 	TurkishSentenceAutoPredicate(self, framesetList: FramesetList)
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoPredicate(FramesetList())
 	a.autoPredicate(sentence)
 
-ile sentence cümlesinin predicateları otomatik olarak işaretlenir.
+the predicates of the sentence "sentence" are annotated automatically.
 
-Bir cümlenin argümanlarını otomatik olarak belirlemek için
+To detect arguments of a sentence automatically
 
 	TurkishSentenceAutoArgument()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoArgument()
 	a.autoArgument(sentence)
 
-ile sentence cümlesinin argümanları otomatik olarak işaretlenir.
+arguments of the sentence "sentence" are annotated automatically.
 
-Bir cümlede adlandırılmış varlık tanıma yapmak için
+To make a named entity recognition in a sentence
 
 	TurkishSentenceAutoNER()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoNER()
 	a.autoNER(sentence)
 
-ile sentence cümlesinde varlık tanıma otomatik olarak yapılır.
+named entity recognition in the sentence "sentence" is done automatically.
 
-Bir cümlede anlamsal işaretleme için
+To make a semantic annotation in a sentence
 
 	TurkishSentenceAutoSemantic()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoSemantic()
 	a.autoSemantic(sentence)
 
-ile sentence cümlesinde anlamsal işaretleme otomatik olarak yapılır.
+semantic annotation of the sentence "sentence" is done automatically.
