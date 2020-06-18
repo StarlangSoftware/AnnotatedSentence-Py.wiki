@@ -73,6 +73,18 @@ this class is used. For example, with
 
 arguments of the sentence "sentence" are annotated automatically.
 
+To disambiguate the morphological ambiguity in a sentence automatically
+
+        TurkishSentenceAutoDisambiguator(RootWordStatistics rootWordStatistics)
+        TurkishSentenceAutoDisambiguator(FsmMorphologicalAnalyzer fsm, RootWordStatistics rootWordStatistics)
+
+this class is used. For example, with
+
+        a = TurkishSentenceAutoDisambiguator(RootWordStatistics())
+        a.autoDisambiguate(sentence)
+
+morphological disambugiation of the sentence "sentence" is done automatically.
+
 To make a named entity recognition in a sentence
 
 	TurkishSentenceAutoNER()
